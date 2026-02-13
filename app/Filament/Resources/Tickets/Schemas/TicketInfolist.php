@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Filament\Resources\Tickets\Schemas;
+
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+
+class TicketInfolist
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextEntry::make('name'),
+                TextEntry::make('email')
+                    ->label('Email address'),
+                      TextEntry::make('message')
+                    ->columnSpanFull(),
+                TextEntry::make('ai_summary')
+                    ->columnSpanFull(),
+                TextEntry::make('ai_category')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'Technical' => 'danger',
+                        'Billing' => 'warning',
+                        'General' => 'info',
+                    }),
+                TextEntry::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'open' => 'success',
+                        'closed' => 'danger',
+                    }),
+                TextEntry::make('created_at')
+                    ->dateTime(),
+                TextEntry::make('updated_at')
+                    ->dateTime(),
+            ]);
+    }
+}
